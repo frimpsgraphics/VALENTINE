@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Ama Sarpomaa ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: white;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.hidden { display: none; }
+
+.container {
+  max-width: 650px;
+  padding: 20px;
+  animation: fadeIn 2s ease forwards;
+}
+
+h1 {
+  color: #d6336c;
+  font-size: 36px;
+}
+
+p {
+  font-size: 20px;
+  color: #444;
+  line-height: 1.6;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  background-color: #d6336c;
+  color: white;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+input {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+}
+
+/* Floating Roses */
+.flower {
+  position: absolute;
+  font-size: 28px;
+  animation: float 8s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Romantic glowing line */
+#romanticLine {
+  margin-top: 25px;
+  font-size: 22px;
+  color: #d6336c;
+  opacity: 0;
+  animation: softGlow 4s ease forwards;
+  animation-delay: 2s;
+}
+
+@keyframes softGlow {
+  0% { opacity: 0; text-shadow: 0 0 0px #fff; }
+  50% { opacity: 1; text-shadow: 0 0 15px #ff99cc; }
+  100% { opacity: 1; text-shadow: 0 0 5px #ff66b2; }
+}
+
+/* Heart explosion animation */
+.heart {
+  position: absolute;
+  font-size: 30px;
+  animation: pop 1s ease forwards;
+  opacity: 0;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+/* Glowing final text */
+#finalLove {
+  font-size: 30px;
+  color: #d6336c;
+  margin-top: 20px;
+  opacity: 0;
+  animation: pulseGlow 2s ease-in-out forwards;
+  animation-delay: 5s;
+}
+
+@keyframes pulseGlow {
+  0% { opacity: 0; text-shadow: 0 0 0px #fff; }
+  50% { opacity: 1; text-shadow: 0 0 20px #ff66b2; }
+  100% { opacity: 1; text-shadow: 0 0 10px #ff99cc; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Password Screen -->
+<div id="login">
+  <h1>🔐 A Special Surprise Awaits</h1>
+  <p>Enter the password to continue</p>
+  <p style="color:#d6336c; font-style: italic; margin-top:-5px;">
+    Hint: The month our forever began 💕
+  </p>
+  <input type="password" id="password" placeholder="Enter password">
+  <br>
+  <button onclick="checkPassword()">Unlock</button>
+  <p id="error" style="color:red;"></p>
+</div>
+
+<!-- Tap to Open -->
+<div id="tapScreen" class="hidden">
+  <h1>❤️ Tap to Open My Heart ❤️</h1>
+  <button onclick="openHeart()">Open</button>
+</div>
+
+<!-- Main Content -->
+<div id="mainContent" class="hidden container">
+  <h1>Ama Sarpomaa ❤️</h1>
+
+  <p>
+    Happy Valentine’s Day, my love ❤️<br><br>
+    Every day with you feels like the best chapter of my life, but today I just want to remind you how deeply I adore you. 
+    You make my world brighter, my heart lighter, and my life so much sweeter. 
+    I’m so lucky to call you mine. 💕
+  </p>
+
+  <div id="romanticLine">
+    Since the beautiful month of September 2025, my heart has belonged only to you 🌹
+  </div>
+
+  <div id="finalLove">I love you, Ama ❤️</div>
+</div>
+
+<!-- Background Music -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function checkPassword() {
+  let input = document.getElementById("password").value;
+
+  // Normalize input: remove spaces & lowercase
+  input = input.replace(/\s+/g, '').toLowerCase();
+
+  const validPasswords = ["september2025"];
+
+  if (validPasswords.includes(input)) {
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("tapScreen").classList.remove("hidden");
+  } else {
+    document.getElementById("error").innerText = "Wrong password 💔";
+  }
+}
+
+function openHeart() {
+  // Request fullscreen on mobile
+  if (document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen();
+  } else if (document.documentElement.webkitRequestFullscreen) {
+    document.documentElement.webkitRequestFullscreen();
+  }
+
+  document.getElementById("tapScreen").classList.add("hidden");
+  document.getElementById("mainContent").classList.remove("hidden");
+  document.getElementById("music").play();
+
+  // Floating roses
+  for (let i = 0; i < 40; i++) {
+    let flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = "🌹";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (5 + Math.random() * 5) + "s";
+    flower.style.fontSize = (20 + Math.random() * 20) + "px";
+    document.body.appendChild(flower);
+  }
+
+  // Heart explosion
+  for (let i = 0; i < 50; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = Math.random() * 100 + "vh";
+    heart.style.animationDuration = (1 + Math.random()) + "s";
+    document.body.appendChild(heart);
+  }
+
+  // Confetti burst
+  for (let i = 0; i < 100; i++) {
+    let confetti = document.createElement("div");
+    confetti.innerHTML = "🎉";
+    confetti.style.position = "absolute";
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.top = Math.random() * 100 + "vh";
+    confetti.style.fontSize = (10 + Math.random() * 20) + "px";
+    confetti.style.opacity = Math.random();
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 5000);
+  }
+}
+</script>
+
+</body>
+</html>
+
